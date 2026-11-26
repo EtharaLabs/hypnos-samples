@@ -1,0 +1,13 @@
+# Symlinks of this capture, replaced by this list: ADR 0440 decision 4 refuses a directory link at seal, and the work-differential digest refuses any link in an input root.
+# Columns: path under artifacts/app<TAB>link target. Restore from artifacts/: while IFS=$(printf "\t") read -r p t; do ln -s "$t" "app/$p"; done < <(grep -v "^#" app.symlinks.tsv)
+crates/biome_html_analyze/benches/fixtures/real	../../../biome_html_parser/benches/fixtures/real
+crates/biome_html_formatter/benches/fixtures	../../biome_html_parser/benches/fixtures
+crates/biome_module_graph/tests/fixtures/frontend/node_modules/shared	../../shared/
+crates/biome_module_graph/tests/fixtures/node_modules/swr	../../../../biome_resolver/tests/fixtures/resolver_cases_5/node_modules/swr
+crates/biome_resolver/tests/fixtures/resolver_cases_1/folder/linked_foo.js	../foo.js
+crates/biome_resolver/tests/fixtures/resolver_cases_1/linked_folder	./folder
+crates/biome_resolver/tests/fixtures/resolver_cases_6/node_modules	../resolver_cases_5/node_modules/
+crates/biome_service/tests/fixtures/basic/frontend/node_modules/shared	../../node_modules/shared
+crates/biome_service/tests/fixtures/basic/node_modules/common/node_modules/shared	../../shared
+crates/biome_service/tests/fixtures/basic/node_modules/shared/node_modules/utils	../../utils
+crates/biome_service/tests/fixtures/basic/node_modules/utils/node_modules/common	../../common
