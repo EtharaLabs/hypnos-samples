@@ -4,7 +4,7 @@
 
 <p align="center"><b>The hypnos samples lane: 5 of 30 Harbor task bundles.</b></p>
 
-<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-5_of_30-845EF7" alt="bundles: 5 of 30"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-0-845EF7" alt="sealed: 0"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-5_of_5-845EF7" alt="measured: 5 of 5"></a></p>
+<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-5_of_30-845EF7" alt="bundles: 5 of 30"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-5-845EF7" alt="sealed: 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-5_of_5%2C_5_unattested-845EF7" alt="measured: 5 of 5, 5 unattested"></a></p>
 
 <p align="center"><sub><a href="#research-paper">Research paper</a> | <a href="#research-problem-statement">Research problem statement</a> | <a href="#research-experimentation-design">Research experimentation design</a> | <a href="#task-overview">Task overview</a> | <a href="#harbor-format-walkthrough">Harbor format walkthrough</a> | <a href="#contact">Contact</a></sub></p>
 
@@ -29,25 +29,27 @@ Each bundle is one Harbor task in a directory named by its content-derived uuid5
 | Property | Value |
 | --- | --- |
 | Bundles | 5 of 30 |
-| Sealed | 0 of 5 |
-| Registrations | unregistered (5) |
+| Sealed | 5 of 5 |
+| Registrations | sample (5) |
 | Audit verdicts | none (5) |
 | Harbor schema | 1.4 (5) |
 
 Pass rates are measured by the trials recorded in each bundle, not by a signed pilot, and no tier is claimed.
 
+A model marked unattested counts trials the bundle held when it was sealed, and no execution attestation binds them.
+
 | Bundle | Model | Trials | Successes | pass@1 | pass@5 |
 | --- | --- | --- | --- | --- | --- |
-| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | gpt-6.1-sol | 1 | 0 | 0.00 | - |
-| 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | gpt-6.1-sol | 1 | 0 | 0.00 | - |
-| abf4e028-0a14-59f3-8d81-456c03830eea | gpt-6.1-sol | 1 | 0 | 0.00 | - |
-| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | gpt-6.1-sol | 1 | 0 | 0.00 | - |
-| e2b615ba-f3c7-55e3-898d-353bf459f701 | gpt-6.1-sol | 1 | 0 | 0.00 | - |
+| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+| 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+| abf4e028-0a14-59f3-8d81-456c03830eea | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+| e2b615ba-f3c7-55e3-898d-353bf459f701 | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
 xychart-beta
-    x-axis ["gpt-6.1-sol"]
+    x-axis ["gpt-6.1-sol (unattested)"]
     y-axis "pass@1" 0 --> 1
     bar [0.00]
 ```
@@ -64,11 +66,11 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | none | absent | none |
-| 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | none | absent | none |
-| abf4e028-0a14-59f3-8d81-456c03830eea | none | absent | none |
-| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | none | absent | none |
-| e2b615ba-f3c7-55e3-898d-353bf459f701 | none | absent | none |
+| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | none | `8260c7e195b1404569a9f9a069892c352411d00cada6f0ef7d8214f3cebf2ad2` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | none | `af3807911498ae7b0a1e7e910c86aa7375c445ea2053f5ea3414d079339badcb` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| abf4e028-0a14-59f3-8d81-456c03830eea | none | `109d79c86d0bbf97bf7056abdf514c221ec9328f5de00c414b6d7fc62ae259e2` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | none | `412ff2a664654311e4f8c0780b8332ab324ff3eb7ba5d321494384638c406824` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| e2b615ba-f3c7-55e3-898d-353bf459f701 | none | `7abe376a7ff32ad31db0a79852a825dd80b6d9247d97063930cd1cf81bc83c49` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
 
 | Keyword | Bundles |
 | --- | --- |
@@ -100,11 +102,11 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | Bundle | Task | Keywords | Registration | Sealed at |
 | --- | --- | --- | --- | --- |
-| [`33715a43-5ec2-50c0-91a7-1beff9cbf66b`](33715a43-5ec2-50c0-91a7-1beff9cbf66b/) | `ethara/33715a43-5ec2-50c0-91a7-1beff9cbf66b` | biome, issue-resolution, linter, rewardkit, rust, type-inference, typescript | unregistered | unsealed |
-| [`9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad`](9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad/) | `ethara/9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad` | crd-generator, fabric8, issue-resolution, jackson, java, kubernetes, maven, serialization | unregistered | unsealed |
-| [`abf4e028-0a14-59f3-8d81-456c03830eea`](abf4e028-0a14-59f3-8d81-456c03830eea/) | `ethara/abf4e028-0a14-59f3-8d81-456c03830eea` | declaration-merging, enums, issue-resolution, namespaces, rewardkit, rust, swc, typescript | unregistered | unsealed |
-| [`ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a`](ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a/) | `ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a` | dead-code-elimination, issue-resolution, minifier, oxc, reachability, rewardkit, rust | unregistered | unsealed |
-| [`e2b615ba-f3c7-55e3-898d-353bf459f701`](e2b615ba-f3c7-55e3-898d-353bf459f701/) | `ethara/e2b615ba-f3c7-55e3-898d-353bf459f701` | es-modules, issue-resolution, javascript, minifier, miscompilation, rewardkit, rust, swc | unregistered | unsealed |
+| [`33715a43-5ec2-50c0-91a7-1beff9cbf66b`](33715a43-5ec2-50c0-91a7-1beff9cbf66b/) | `ethara/33715a43-5ec2-50c0-91a7-1beff9cbf66b` | biome, issue-resolution, linter, rewardkit, rust, type-inference, typescript | sample | 2026-11-28T07:43:14Z |
+| [`9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad`](9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad/) | `ethara/9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad` | crd-generator, fabric8, issue-resolution, jackson, java, kubernetes, maven, serialization | sample | 2026-11-28T07:44:54Z |
+| [`abf4e028-0a14-59f3-8d81-456c03830eea`](abf4e028-0a14-59f3-8d81-456c03830eea/) | `ethara/abf4e028-0a14-59f3-8d81-456c03830eea` | declaration-merging, enums, issue-resolution, namespaces, rewardkit, rust, swc, typescript | sample | 2026-11-28T07:45:22Z |
+| [`ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a`](ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a/) | `ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a` | dead-code-elimination, issue-resolution, minifier, oxc, reachability, rewardkit, rust | sample | 2026-11-28T07:45:50Z |
+| [`e2b615ba-f3c7-55e3-898d-353bf459f701`](e2b615ba-f3c7-55e3-898d-353bf459f701/) | `ethara/e2b615ba-f3c7-55e3-898d-353bf459f701` | es-modules, issue-resolution, javascript, minifier, miscompilation, rewardkit, rust, swc | sample | 2026-11-28T07:46:17Z |
 
 ## Harbor format walkthrough
 
