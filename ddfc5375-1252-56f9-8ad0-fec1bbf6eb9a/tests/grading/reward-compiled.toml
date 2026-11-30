@@ -1,0 +1,7 @@
+[[reward]]
+name = "reward"
+aggregation = "weighted-mean"
+weights = { test_output = 1 }
+
+[scoring.test_output]
+aggregation = "weighted-mean"

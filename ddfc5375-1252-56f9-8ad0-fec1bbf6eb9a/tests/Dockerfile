@@ -42,5 +42,6 @@ LABEL org.opencontainers.image.source="https://github.com/oxc-project/oxc" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.base.name="docker.io/library/rust:1.97.1" \
       org.opencontainers.image.base.digest="sha256:b1b3c9c0d921d7fa0a6d1f9ec7e4eab87f8c8ec97644c3d791450f131dec813f"
-USER root
+ENV PATH=/opt/rewardkit/bin:$PATH
+USER 20002:20002
 CMD ["/bin/bash", "/tests/test.sh"]

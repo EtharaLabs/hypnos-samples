@@ -6,7 +6,7 @@ artifacts = ["/app/crates/oxc_minifier/src"]
 name = "ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a"
 version = "1.0.0"
 description = "Make the oxc minifier remove every function that no code that can run can reach, even when it refers to itself or to other such functions, in every source type and compression mode that removes unused code, while everything observable keeps behaving exactly as before."
-authors = [{ name = "adarsh.mishraint17", email = "adarsh.mishraint17@ethara.ai" }]
+authors = [{ name = "piyush.chandra", email = "piyush.chandra@ethara.ai" }]
 keywords = ["rust", "oxc", "minifier", "dead-code-elimination", "reachability", "issue-resolution", "rewardkit"]
 
 [metadata]
@@ -16,13 +16,14 @@ discrimination_weight = 0.5
 platforms = ["linux/amd64", "linux/arm64"]
 
 [verifier]
-env = { ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY:-}", ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-}", OPENAI_API_KEY = "${OPENAI_API_KEY:-}", OPENAI_BASE_URL = "${OPENAI_BASE_URL:-}", REWARDKIT_JUDGE = "${REWARDKIT_JUDGE:-}" }
+env = { ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-}", OPENAI_BASE_URL = "${OPENAI_BASE_URL:-}", REWARDKIT_JUDGE = "${REWARDKIT_JUDGE:-}" }
 timeout_sec = 3000.0
 network_mode = "public"
 environment_mode = "separate"
 user = "0"
 
 [verifier.environment]
+docker_image = "127.0.0.1:5000/hypnos/ddfc5375-verifier@sha256:7530f4c8655b36bb2a5f113aa1f461cc98ec8d4864020dce8433ca13dad61e5b"
 network_mode = "public"
 build_timeout_sec = 1800.0
 cpus = 8

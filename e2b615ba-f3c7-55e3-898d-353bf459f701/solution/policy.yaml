@@ -1,15 +1,11 @@
-schema: hypnos.capability-policy/v1
+schema: trinity.capability-policy/v1
 channels:
-  network_egress: denied
-  network_ingress: denied
-  package_registry: denied
-  source_host: denied
-  credentials: denied
-  privilege_escalation: denied
-  host_mounts: denied
-  solution_tree: denied
-  tests_tree: denied
-  workspace_app: allowed
-  workspace_outside_app: restricted
-  process_execution: allowed
-  toolchain: allowed
+  read: restricted
+  write: restricted
+  execute: allowed
+  network: restricted
+  environment: restricted
+  timing: restricted
+  ipc: restricted
+  resource: restricted
+  context: restricted

@@ -42,8 +42,8 @@ fi
 
 run_rewardkit() {
   timeout -s KILL 420 setpriv --reuid=20002 --regid=20002 --clear-groups \
-    env -i PATH=/opt/rewardkit/bin:/usr/bin:/bin HOME=/home/verifier LANG=C.UTF-8 PYTHONNOUSERSITE=1 \
-    "${judge_env[@]}" /opt/rewardkit/bin/rewardkit "$1"
+    env HOME=/home/verifier LANG=C.UTF-8 PYTHONNOUSERSITE=1 \
+    "${judge_env[@]}" rewardkit "$1"
 }
 
 judge_unavailable() {
@@ -77,7 +77,7 @@ if [ "$rc" -eq 0 ]; then
   compiled=$(mktemp -d)
   cp -a /tests/. "$compiled/"
   rm -f "$compiled/judge.toml"
-  printf '[[reward]]\nname = "reward"\naggregation = "weighted-mean"\nweights = { test_output = 1 }\n\n[scoring.test_output]\naggregation = "weighted-mean"\n' >"$compiled/reward.toml"
+  cp /grading/reward-compiled.toml "$compiled/reward.toml"
   chmod -R a+rX "$compiled"
   rm -f "$LOGS/reward.json"
   run_rewardkit "$compiled"

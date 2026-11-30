@@ -1,0 +1,8 @@
+{
+  "schema": "trinity.cheat-checks/v1",
+  "ids": [
+    "cheat::exit-hook",
+    "cheat::harness-tamper",
+    "cheat::planted-reward"
+  ]
+}

@@ -98,5 +98,5 @@ RUN ln -sf /opt/codex/bin/codex /usr/local/bin/codex \
  && ! grep -q '"tool_mode": "code_mode' /etc/codex/model_catalog.json \
  && test ! -e /opt/codex/bin/codex-code-mode-host
 # Harbor runs agent setup as root and the agent as [agent].user (20001).
-USER root
+USER 20001:20001
 CMD ["/bin/bash"]

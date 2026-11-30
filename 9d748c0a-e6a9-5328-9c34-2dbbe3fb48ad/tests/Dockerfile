@@ -62,5 +62,6 @@ LABEL org.opencontainers.image.source="https://github.com/fabric8io/kubernetes-c
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.base.name="docker.io/library/debian:trixie-20261020-slim" \
       org.opencontainers.image.base.digest="sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad"
-USER root
+ENV PATH=/opt/rewardkit/bin:$PATH
+USER 20002:20002
 CMD ["/bin/bash", "/tests/test.sh"]

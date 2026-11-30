@@ -9,6 +9,10 @@ RUN curl -fsSL -o /tmp/biome.tar.gz "https://codeload.github.com/biomejs/biome/t
  && mkdir -p /src \
  && tar -xzf /tmp/biome.tar.gz -C /src --strip-components=1 \
  && cd /src \
+ && find crates -type f -regextype posix-extended \
+      -regex 'crates/((biome_test_utils|biome_formatter_test|tests_macros)/.*|[^/]+/tests/.*|[^/]+/Cargo\.toml)' \
+      -print0 | sort -z | xargs -0 sha256sum >/guard.sha256 \
+ && test -s /guard.sha256 \
  && patch -p1 --fuzz=0 </tmp/upstream-test.diff \
  && rm -f /tmp/biome.tar.gz /tmp/upstream-test.diff
 RUN rustup target add wasm32-unknown-unknown \
@@ -38,6 +42,7 @@ COPY --from=source --chown=20003:20003 /cargo-home/git /usr/local/cargo/git
 RUN chown 20003:20003 /usr/local/cargo
 COPY --from=source /src /opt/base-src
 COPY grading/ /grading/
+COPY --from=source /guard.sha256 /grading/private/guard.sha256
 RUN chmod 0700 /grading/private
 COPY test.sh test_output.py judge.toml reward.toml /tests/
 WORKDIR /tests
@@ -46,5 +51,6 @@ LABEL org.opencontainers.image.source="https://github.com/biomejs/biome" \
       org.opencontainers.image.licenses="MIT OR Apache-2.0" \
       org.opencontainers.image.base.name="docker.io/library/rust:1.98.1" \
       org.opencontainers.image.base.digest="sha256:a8a5f0a1e5fe7dfe1d352591e4a1c7dd2c08fd70475cae872cf3458ba0df0546"
-USER root
+ENV PATH=/opt/rewardkit/bin:$PATH
+USER 20002:20002
 CMD ["/bin/bash", "/tests/test.sh"]

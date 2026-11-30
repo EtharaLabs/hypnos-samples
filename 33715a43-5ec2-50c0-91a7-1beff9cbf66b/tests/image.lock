@@ -1,0 +1,5 @@
+{
+  "context_digest": "sha256:4bf2374e134514f1cd67c89bbff24cb1c95ae5584f907a4bf821b1ed111549b3",
+  "image": "127.0.0.1:5000/hypnos/33715a43-verifier@sha256:7daab113332d0155c5b737f5715dccd2828a42511364a2f0b8db2c6ac1ead863",
+  "schema": "trinity.image-lock/v1"
+}
