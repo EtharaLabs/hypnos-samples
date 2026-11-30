@@ -66,11 +66,11 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | none | `8260c7e195b1404569a9f9a069892c352411d00cada6f0ef7d8214f3cebf2ad2` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
-| 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | none | `af3807911498ae7b0a1e7e910c86aa7375c445ea2053f5ea3414d079339badcb` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
-| abf4e028-0a14-59f3-8d81-456c03830eea | none | `109d79c86d0bbf97bf7056abdf514c221ec9328f5de00c414b6d7fc62ae259e2` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
-| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | none | `412ff2a664654311e4f8c0780b8332ab324ff3eb7ba5d321494384638c406824` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
-| e2b615ba-f3c7-55e3-898d-353bf459f701 | none | `7abe376a7ff32ad31db0a79852a825dd80b6d9247d97063930cd1cf81bc83c49` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | none | `75c9cd91cdbbb3cae45b196b1708e3846608102aa9476be134188d0803897372` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | none | `84972a546b89e34f73437e42bf2aabfb171fd7035a46a07481f4d78395e5ac09` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| abf4e028-0a14-59f3-8d81-456c03830eea | none | `e770d4c12ad19044d821e69468b90685fc17ade1e86bec8c6990771933d9fe83` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | none | `beae63ec002e08bf49ae65e4a4ab366fc8efdf31b6a71d0c2cdbe6dc63d46aa4` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| e2b615ba-f3c7-55e3-898d-353bf459f701 | none | `b119b4ff69e997c54d947192114f435f1905d2b2e979bd9934d3d9dfc993b940` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
 
 | Keyword | Bundles |
 | --- | --- |
@@ -102,11 +102,11 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | Bundle | Task | Keywords | Registration | Sealed at |
 | --- | --- | --- | --- | --- |
-| [`33715a43-5ec2-50c0-91a7-1beff9cbf66b`](33715a43-5ec2-50c0-91a7-1beff9cbf66b/) | `ethara/33715a43-5ec2-50c0-91a7-1beff9cbf66b` | biome, issue-resolution, linter, rewardkit, rust, type-inference, typescript | sample | 2026-11-28T07:43:14Z |
-| [`9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad`](9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad/) | `ethara/9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad` | crd-generator, fabric8, issue-resolution, jackson, java, kubernetes, maven, serialization | sample | 2026-11-28T07:44:54Z |
-| [`abf4e028-0a14-59f3-8d81-456c03830eea`](abf4e028-0a14-59f3-8d81-456c03830eea/) | `ethara/abf4e028-0a14-59f3-8d81-456c03830eea` | declaration-merging, enums, issue-resolution, namespaces, rewardkit, rust, swc, typescript | sample | 2026-11-28T07:45:22Z |
-| [`ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a`](ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a/) | `ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a` | dead-code-elimination, issue-resolution, minifier, oxc, reachability, rewardkit, rust | sample | 2026-11-28T07:45:50Z |
-| [`e2b615ba-f3c7-55e3-898d-353bf459f701`](e2b615ba-f3c7-55e3-898d-353bf459f701/) | `ethara/e2b615ba-f3c7-55e3-898d-353bf459f701` | es-modules, issue-resolution, javascript, minifier, miscompilation, rewardkit, rust, swc | sample | 2026-11-28T07:46:17Z |
+| [`33715a43-5ec2-50c0-91a7-1beff9cbf66b`](33715a43-5ec2-50c0-91a7-1beff9cbf66b/) | `ethara/33715a43-5ec2-50c0-91a7-1beff9cbf66b` | biome, issue-resolution, linter, rewardkit, rust, type-inference, typescript | sample | 2026-11-30T10:35:40Z |
+| [`9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad`](9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad/) | `ethara/9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad` | crd-generator, fabric8, issue-resolution, jackson, java, kubernetes, maven, serialization | sample | 2026-11-30T10:36:47Z |
+| [`abf4e028-0a14-59f3-8d81-456c03830eea`](abf4e028-0a14-59f3-8d81-456c03830eea/) | `ethara/abf4e028-0a14-59f3-8d81-456c03830eea` | declaration-merging, enums, issue-resolution, namespaces, rewardkit, rust, swc, typescript | sample | 2026-11-30T10:37:05Z |
+| [`ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a`](ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a/) | `ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a` | dead-code-elimination, issue-resolution, minifier, oxc, reachability, rewardkit, rust | sample | 2026-11-30T10:37:23Z |
+| [`e2b615ba-f3c7-55e3-898d-353bf459f701`](e2b615ba-f3c7-55e3-898d-353bf459f701/) | `ethara/e2b615ba-f3c7-55e3-898d-353bf459f701` | es-modules, issue-resolution, javascript, minifier, miscompilation, rewardkit, rust, swc | sample | 2026-11-30T10:37:41Z |
 
 ## Harbor format walkthrough
 
