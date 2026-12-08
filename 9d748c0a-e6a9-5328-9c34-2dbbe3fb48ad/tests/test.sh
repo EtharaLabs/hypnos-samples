@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fail-closed verifier: grade as uid 20003, then run Reward Kit as uid 20002 if the gate is open.
+# Fail-closed two-stage verifier (ADR 0212): grade offline as uid 20003, score compiled items as uid 20002, and emit judge-request.json.
 set -uo pipefail
 LOGS=/logs/verifier
 # Grading time limit; past it the submission scores 0.
@@ -8,7 +8,7 @@ mkdir -p "$LOGS"
 printf '0\n' >"$LOGS/reward.txt"
 
 mirror_reward_txt() {
-  python3 - "$LOGS/reward.json" "$LOGS/reward.txt" <<'PY'
+  python3 -B - "$LOGS/reward.json" "$LOGS/reward.txt" <<'PY'
 import json, math, sys
 try:
     value = float(json.load(open(sys.argv[1]))["reward"])
@@ -21,34 +21,80 @@ PY
 }
 trap mirror_reward_txt EXIT
 
-judge_env=()
-judge_mode=none
-if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
-  judge_mode=anthropic
-  judge_env+=("ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}")
-  if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then
-    judge_env+=("ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL}" "ANTHROPIC_API_BASE=${ANTHROPIC_BASE_URL}")
-  fi
-  if [ -n "${REWARDKIT_JUDGE:-}" ]; then
-    judge_env+=("REWARDKIT_JUDGE=${REWARDKIT_JUDGE}")
-  fi
-elif [ -n "${OPENAI_API_KEY:-}" ]; then
-  judge_mode=openai
-  judge_env+=("OPENAI_API_KEY=${OPENAI_API_KEY}" "REWARDKIT_JUDGE=${REWARDKIT_JUDGE:-openai/gpt-6.1-sol}")
-  if [ -n "${OPENAI_BASE_URL:-}" ]; then
-    judge_env+=("OPENAI_BASE_URL=${OPENAI_BASE_URL}" "OPENAI_API_BASE=${OPENAI_BASE_URL}")
-  fi
-fi
-
 run_rewardkit() {
   timeout -s KILL 420 setpriv --reuid=20002 --regid=20002 --clear-groups \
-    env HOME=/home/verifier LANG=C.UTF-8 PYTHONNOUSERSITE=1 \
-    "${judge_env[@]}" rewardkit "$1"
+    env HOME=/home/verifier LANG=C.UTF-8 PYTHONNOUSERSITE=1 LITELLM_LOCAL_MODEL_COST_MAP=True \
+    rewardkit "$1"
 }
 
-judge_unavailable() {
-  printf '%s\n' "$1" >"$LOGS/judge_unavailable"
-  echo "judge_unavailable: $1" >&2
+write_judge_request() {
+  python3 -B -c '
+import json, sys, tomllib
+from pathlib import Path
+
+tests = Path("/tests")
+logs = Path("/logs/verifier")
+bound = 4 * 1024 * 1024
+
+stages = json.loads((tests / "judge/stages.json").read_text(encoding="utf-8"))
+prompt = (tests / "judge/prompt.md").read_text(encoding="utf-8")
+j_doc = tomllib.loads((tests / "judge.toml").read_text(encoding="utf-8"))
+controls = json.loads((tests / "controls.json").read_text(encoding="utf-8"))
+details = json.loads((logs / "reward-details.json").read_text(encoding="utf-8"))
+
+def walk(node):
+    if not isinstance(node, dict):
+        return []
+    found = [row for row in node.get("criteria") or [] if isinstance(row, dict)]
+    for part in node.get("components") or []:
+        found += walk(part.get("detail") if isinstance(part, dict) else None)
+    return found
+
+compiled = {}
+for detail in details.values():
+    for row in walk(detail):
+        name, value = row.get("name"), row.get("value")
+        if isinstance(name, str) and type(value) in (int, float):
+            compiled[name] = min(float(value), compiled.get(name, float(value)))
+if not compiled:
+    sys.exit("compiled reward details empty")
+
+files = [str(p) for p in j_doc["judge"]["files"]]
+parts = []
+for name in files:
+    path = Path("/") / name.lstrip("/")
+    if path.is_file() and not path.is_symlink():
+        text = path.read_bytes()[:bound].decode("utf-8", errors="replace")
+    else:
+        text = "(absent)"
+    parts.append(f"=== {name} ===\n{text}\n")
+output = "".join(parts)
+
+items = [
+    {
+        "id": str(row["id"]),
+        "criterion": str(row["description"]),
+        "controls": controls,
+    }
+    for row in j_doc["criterion"]
+]
+
+request = {
+    "schemaVersion": "trinity.judge-request/v1",
+    "provider": stages["provider"],
+    "model": stages["model"],
+    "temperature": stages["temperature"],
+    "seed": stages["seed"],
+    "trials": stages["trials"],
+    "passLabel": stages["passLabel"],
+    "prompt": prompt,
+    "items": items,
+    "output": output,
+    "compiled": compiled,
+}
+text = json.dumps(request, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+(logs / "judge-request.json").write_text(text + "\n", encoding="utf-8")
+'
 }
 
 timeout -s KILL "$GRADE_BUDGET" bash /grading/grade.sh
@@ -57,37 +103,26 @@ rc=$?
 printf '0\n' >"$LOGS/reward.txt"
 if [ "$rc" -eq 0 ]; then
   chown 20002:20002 "$LOGS"
-  if [ "$judge_mode" != none ]; then
-    for attempt in 1 2; do
-      rm -f "$LOGS/reward.json"
-      run_rewardkit /tests
-      rk=$?
-      if [ -s "$LOGS/reward.json" ]; then
-        chown -R 0:0 "$LOGS"
-        exit 0
-      fi
-      echo "Reward Kit with the $judge_mode judge exited $rk without a reward (attempt $attempt of 2)" >&2
-      [ "$attempt" -lt 2 ] && sleep 30
-    done
-    judge_unavailable "the $judge_mode judge wrote no reward after 2 attempts; scoring the compiled items only"
-  else
-    judge_unavailable "no ANTHROPIC_API_KEY or OPENAI_API_KEY; scoring the compiled items only"
-  fi
-  judge_env=()
   compiled=$(mktemp -d)
   cp -a /tests/. "$compiled/"
-  rm -f "$compiled/judge.toml"
+  rm -rf "$compiled/judge.toml" "$compiled/judge" "$compiled/combine.sh" "$compiled/controls.json"
   printf '[[reward]]\nname = "reward"\naggregation = "weighted-mean"\nweights = { test_output = 1 }\n\n[scoring.test_output]\naggregation = "weighted-mean"\n' >"$compiled/reward.toml"
   chmod -R a+rX "$compiled"
-  rm -f "$LOGS/reward.json"
+  rm -f "$LOGS/reward.json" "$LOGS/reward-details.json"
   run_rewardkit "$compiled"
   rk=$?
   chown -R 0:0 "$LOGS"
-  if [ -s "$LOGS/reward.json" ]; then
-    exit 0
+  rm -rf "$compiled"
+  if [ -s "$LOGS/reward.json" ] && [ -s "$LOGS/reward-details.json" ]; then
+    if write_judge_request; then
+      exit 0
+    fi
+    reason="failed to write judge-request.json"
+  else
+    reason="compiled-only Reward Kit exited $rk without a reward"
   fi
-  reason="compiled-only Reward Kit exited $rk without a reward"
 elif [ "$rc" -eq 3 ]; then
+  printf '{"reward": 0.0}\n' >"$LOGS/reward.json"
   exit 0
 else
   reason="grading exited $rc"
