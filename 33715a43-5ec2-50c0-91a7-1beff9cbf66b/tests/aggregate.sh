@@ -21,7 +21,7 @@ for item in scores["items"]:
 test_py = (tests / "test_output.py").read_text(encoding="utf-8")
 c_weights = [
     (name, float(w))
-    for w, name in re.findall(r"weight\s*=\s*(\d+(?:\.\d+)?)\s*,\s*name\s*=\s*"([^"]+)"", test_py)
+    for w, name in re.findall(r"weight\s*=\s*(\d+(?:\.\d+)?)\s*,\s*name\s*=\s*\"([^\"]+)\"", test_py)
 ]
 if not c_weights:
     sys.exit("no compiled criteria weights found")
@@ -36,7 +36,7 @@ r_table = next(r for r in r_doc["reward"] if r["name"] == "reward")
 weights = r_table["weights"]
 w_test = float(weights["test_output"])
 w_judge = float(weights["judge"])
-total = (w_test * c_score + w_judge * j_score) / (w_test + w_judge)
+total = round((w_test * c_score + w_judge * j_score) / (w_test + w_judge), 4)
 if not math.isfinite(total) or not 0.0 <= total <= 1.0:
     sys.exit("invalid combined reward")
 out = Path("/logs/verifier/reward.json")

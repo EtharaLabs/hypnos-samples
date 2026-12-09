@@ -35,7 +35,8 @@ RUN chown 20003:20003 /usr/local/cargo
 COPY --from=source /src /opt/base-src
 COPY grading/ /grading/
 RUN chmod 0700 /grading/private
-COPY test.sh test_output.py judge.toml reward.toml /tests/
+COPY test.sh test_output.py judge.toml reward.toml aggregate.sh controls.json /tests/
+COPY judge/ /tests/judge/
 WORKDIR /tests
 LABEL org.opencontainers.image.source="https://github.com/oxc-project/oxc" \
       org.opencontainers.image.revision="d76d89996f56df949c2b2ea8c4dc274aa8bd4356" \

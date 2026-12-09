@@ -105,7 +105,7 @@ if [ "$rc" -eq 0 ]; then
   chown 20002:20002 "$LOGS"
   compiled=$(mktemp -d)
   cp -a /tests/. "$compiled/"
-  rm -rf "$compiled/judge.toml" "$compiled/judge" "$compiled/combine.sh" "$compiled/controls.json"
+  rm -rf "$compiled/judge.toml" "$compiled/judge" "$compiled/aggregate.sh" "$compiled/controls.json"
   printf '[[reward]]\nname = "reward"\naggregation = "weighted-mean"\nweights = { test_output = 1 }\n\n[scoring.test_output]\naggregation = "weighted-mean"\n' >"$compiled/reward.toml"
   chmod -R a+rX "$compiled"
   rm -f "$LOGS/reward.json" "$LOGS/reward-details.json"
@@ -122,11 +122,11 @@ if [ "$rc" -eq 0 ]; then
     reason="compiled-only Reward Kit exited $rk without a reward"
   fi
 elif [ "$rc" -eq 3 ]; then
-  printf '{"reward": 0.0}\n' >"$LOGS/reward.json"
+  rm -f "$LOGS/reward.json"
   exit 0
 else
   reason="grading exited $rc"
 fi
-printf '{"reward": 0.0}\n' >"$LOGS/reward.json"
+rm -f "$LOGS/reward.json"
 printf '{"gate": {"open": false, "reason": "%s"}}\n' "$reason" >"$LOGS/reward-details.json"
 exit 0

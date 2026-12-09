@@ -1,0 +1,1 @@
+{"combine":"tests/aggregate.sh","judgments":{"R8":"judged:R8"},"model":"claude-sonnet-5-5","passLabel":"pass","provider":"anthropic","schemaVersion":"trinity.judge-stages/v2","seed":"0c6a85a73336136eee97ea86799fdc89b697b131ad2dda6ffd1fc8c3167140bc","temperature":0,"trials":20}

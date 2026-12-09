@@ -44,7 +44,8 @@ COPY --from=source /src /opt/base-src
 COPY grading/ /grading/
 COPY --from=source /guard.sha256 /grading/private/guard.sha256
 RUN chmod 0700 /grading/private
-COPY test.sh test_output.py judge.toml reward.toml /tests/
+COPY test.sh test_output.py judge.toml reward.toml aggregate.sh controls.json /tests/
+COPY judge/ /tests/judge/
 WORKDIR /tests
 LABEL org.opencontainers.image.source="https://github.com/biomejs/biome" \
       org.opencontainers.image.revision="97cfc6e40a31c8f46fa32930224230b904618263" \

@@ -1,5 +1,5 @@
 {
-  "context_digest": "sha256:c1b909e498e8998589569547ca38b75c8ebfd0f764d94fafd71f0d705caf86e2",
-  "image": "127.0.0.1:5000/hypnos/ddfc5375-verifier@sha256:7530f4c8655b36bb2a5f113aa1f461cc98ec8d4864020dce8433ca13dad61e5b",
+  "context_digest": "sha256:d5087ea0ef6599ac08749612ed4661b8452db6dd682f39998448f1f4c6d6b0bb",
+  "image": "127.0.0.1:5000/hypnos/ddfc5375-verifier@sha256:a2a9c66877bedd9aaf51c276c8a37e97bc825ba82fbb70d157585166678fa89a",
   "schema": "trinity.image-lock/v1"
 }

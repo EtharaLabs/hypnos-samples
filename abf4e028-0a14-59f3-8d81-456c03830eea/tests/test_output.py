@@ -14,6 +14,7 @@ def rubric_item(workspace: Path, item: str, text: str) -> float:
     if not GRADE.is_file():
         return 0.0
     grade = json.loads(GRADE.read_text())
+    assert isinstance(grade, dict), "grade.json must be a JSON object"
     if grade.get("gate", {}).get("open") is not True:
         return 0.0
     return 1.0 if grade.get("items", {}).get(item) is True else 0.0

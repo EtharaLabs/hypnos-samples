@@ -16,15 +16,14 @@ discrimination_weight = 0.5
 platforms = ["linux/amd64", "linux/arm64"]
 
 [verifier]
-env = { ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-}", OPENAI_BASE_URL = "${OPENAI_BASE_URL:-}", REWARDKIT_JUDGE = "${REWARDKIT_JUDGE:-}" }
 timeout_sec = 6000.0
-network_mode = "public"
+network_mode = "no-network"
 environment_mode = "separate"
 user = "0"
 
 [verifier.environment]
-docker_image = "127.0.0.1:5000/hypnos/33715a43-verifier@sha256:7daab113332d0155c5b737f5715dccd2828a42511364a2f0b8db2c6ac1ead863"
-network_mode = "public"
+docker_image = "127.0.0.1:5000/hypnos/33715a43-verifier@sha256:ae83d0a3a7ab550a017c4bb170f3da3534b525bbacb093ca480d37213d4090b0"
+network_mode = "no-network"
 build_timeout_sec = 2400.0
 cpus = 8
 memory_mb = 24576

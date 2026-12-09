@@ -55,7 +55,8 @@ RUN chown 20003:20003 /usr/local/cargo
 COPY --from=source /src /opt/base-src
 COPY grading/ /grading/
 RUN chmod 0700 /grading/private
-COPY test.sh test_output.py judge.toml reward.toml /tests/
+COPY test.sh test_output.py judge.toml reward.toml aggregate.sh controls.json /tests/
+COPY judge/ /tests/judge/
 WORKDIR /tests
 LABEL org.opencontainers.image.source="https://github.com/swc-project/swc" \
       org.opencontainers.image.revision="75848acc40ea51b8409ac57b97f2d7fbbc2a3bdd" \

@@ -9,3 +9,7 @@
 !test_output.py
 !judge.toml
 !reward.toml
+!aggregate.sh
+!controls.json
+!judge/
+!judge/**
