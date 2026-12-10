@@ -40,11 +40,11 @@ A model marked unattested counts trials the bundle held when it was sealed, and 
 
 | Bundle | Model | Trials | Successes | pass@1 | pass@5 |
 | --- | --- | --- | --- | --- | --- |
-| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 | 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+| e2b615ba-f3c7-55e3-898d-353bf459f701 | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
+| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 | abf4e028-0a14-59f3-8d81-456c03830eea | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 | ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
-| e2b615ba-f3c7-55e3-898d-353bf459f701 | gpt-6.1-sol (unattested) | 1 | 0 | 0.00 | - |
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
@@ -66,11 +66,11 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | none | `e93c7023af2243d8ae6ca3d489dcc2a8bbeaf2bf551ad4d5665c0faa08ca64df` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
 | 9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad | none | `131b4eb764c23f34bdb16c7a1cf71df93d3ec3e3ffb1867088fdd0deb1e4177e` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
-| abf4e028-0a14-59f3-8d81-456c03830eea | none | `79925fc0fc94b1ea2834c8c8d70fcda8c7e056070bc330b155106dff1a4ceb51` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
-| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | none | `ce05b4cf45bea1ffae43f7df08c00b6d1da98eaaec413982b6a170e90da47814` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
 | e2b615ba-f3c7-55e3-898d-353bf459f701 | none | `a992d4309d5c03f013342974ebf25426d7d77c9653f7d885f01e88f808eb39f1` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| 33715a43-5ec2-50c0-91a7-1beff9cbf66b | none | `a6236cdf832c2a53c1a1953aa8482e8bff50b0cf6e41e2527de15b341509a6e1` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| abf4e028-0a14-59f3-8d81-456c03830eea | none | `731dc202fc441381e3de2f39e47ab3a39cee8b26e7dfa96cd6f89fc62fa9d2cf` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
+| ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a | none | `d5226af3791160696e997c6761009563a7207db14d4650fd897ed828b7396148` | forge-piyush-chandra-ethara-ai-20261110t175529z-6060e2 |
 
 | Keyword | Bundles |
 | --- | --- |
@@ -102,11 +102,11 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 
 | Bundle | Task | Keywords | Registration | Sealed at |
 | --- | --- | --- | --- | --- |
-| [`33715a43-5ec2-50c0-91a7-1beff9cbf66b`](33715a43-5ec2-50c0-91a7-1beff9cbf66b/) | `ethara/33715a43-5ec2-50c0-91a7-1beff9cbf66b` | biome, issue-resolution, linter, rewardkit, rust, type-inference, typescript | sample | 2026-12-10T06:47:17Z |
 | [`9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad`](9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad/) | `ethara/9d748c0a-e6a9-5328-9c34-2dbbe3fb48ad` | crd-generator, fabric8, issue-resolution, jackson, java, kubernetes, maven, serialization | sample | 2026-12-10T06:48:17Z |
-| [`abf4e028-0a14-59f3-8d81-456c03830eea`](abf4e028-0a14-59f3-8d81-456c03830eea/) | `ethara/abf4e028-0a14-59f3-8d81-456c03830eea` | declaration-merging, enums, issue-resolution, namespaces, rewardkit, rust, swc, typescript | sample | 2026-12-10T06:48:33Z |
-| [`ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a`](ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a/) | `ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a` | dead-code-elimination, issue-resolution, minifier, oxc, reachability, rewardkit, rust | sample | 2026-12-10T06:48:50Z |
 | [`e2b615ba-f3c7-55e3-898d-353bf459f701`](e2b615ba-f3c7-55e3-898d-353bf459f701/) | `ethara/e2b615ba-f3c7-55e3-898d-353bf459f701` | es-modules, issue-resolution, javascript, minifier, miscompilation, rewardkit, rust, swc | sample | 2026-12-10T06:49:05Z |
+| [`33715a43-5ec2-50c0-91a7-1beff9cbf66b`](33715a43-5ec2-50c0-91a7-1beff9cbf66b/) | `ethara/33715a43-5ec2-50c0-91a7-1beff9cbf66b` | biome, issue-resolution, linter, rewardkit, rust, type-inference, typescript | sample | 2026-12-10T11:17:22Z |
+| [`abf4e028-0a14-59f3-8d81-456c03830eea`](abf4e028-0a14-59f3-8d81-456c03830eea/) | `ethara/abf4e028-0a14-59f3-8d81-456c03830eea` | declaration-merging, enums, issue-resolution, namespaces, rewardkit, rust, swc, typescript | sample | 2026-12-10T11:18:43Z |
+| [`ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a`](ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a/) | `ethara/ddfc5375-1252-56f9-8ad0-fec1bbf6eb9a` | dead-code-elimination, issue-resolution, minifier, oxc, reachability, rewardkit, rust | sample | 2026-12-10T11:18:59Z |
 
 ## Harbor format walkthrough
 
